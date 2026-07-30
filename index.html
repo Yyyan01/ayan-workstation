@@ -15,227 +15,240 @@
 <meta name="application-name" content="Ayan工作台">
 <meta name="description" content="美甲工作室管理面板 - 预约、会员、待办">
 <style>
-  :root {
-    --primary: #e8a0bf;
-    --primary-dark: #c97a9c;
-    --primary-light: #fce8f1;
-    --accent: #8a4f7a;
-    --bg: #fdf6f9;
-    --card: #ffffff;
-    --text: #4a3340;
-    --text-light: #8a7080;
-    --border: #f0dde4;
-    --success: #7ec8a0;
-    --warning: #f0c674;
-    --danger: #e88a8a;
-    --shadow: 0 4px 16px rgba(201, 122, 156, 0.12);
-    --sidebar-w: 260px;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-  }
+:root {
+  --primary: #e8a0bf; --primary-dark: #c97a9c; --primary-light: #fce8f1;
+  --accent: #8a4f7a; --bg: #fdf6f9; --card: #ffffff;
+  --text: #4a3340; --text-light: #8a7080; --border: #f0dde4;
+  --success: #7ec8a0; --warning: #f0c674; --danger: #e88a8a;
+  --shadow: 0 4px 16px rgba(201, 122, 156, 0.12);
+  --sidebar-w: 260px; --bottombar-h: 64px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); min-height: 100vh; display: flex;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
 
-  /* ===== Sidebar ===== */
-  .sidebar {
-    width: var(--sidebar-w);
-    background: linear-gradient(180deg, #5e3a50 0%, #8a4f7a 40%, #c97a9c 100%);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0; left: 0; bottom: 0;
-    z-index: 100;
-    overflow-y: auto;
-  }
-  .sidebar-header { padding: 28px 24px 20px; text-align: center; }
-  .sidebar-header .logo-icon {
-    width: 64px; height: 64px;
-    background: rgba(255,255,255,0.18);
-    border-radius: 20px;
-    margin: 0 auto 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 32px; backdrop-filter: blur(8px);
-  }
-  .sidebar-header h1 { font-size: 20px; font-weight: 600; letter-spacing: 1px; }
-  .sidebar-header p { font-size: 12px; opacity: 0.7; margin-top: 4px; }
-  .sidebar-clock { padding: 8px 24px 18px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.12); }
-  .sidebar-clock .date { font-size: 12px; opacity: 0.7; }
-  .sidebar-clock .time { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .sidebar-nav { padding: 16px 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-  .nav-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 16px; border-radius: 14px; cursor: pointer;
-    transition: all 0.2s; font-size: 15px; font-weight: 500;
-    color: rgba(255,255,255,0.75); position: relative;
-  }
-  .nav-item:hover { background: rgba(255,255,255,0.1); color: white; }
-  .nav-item.active { background: rgba(255,255,255,0.22); color: white; font-weight: 600; }
-  .nav-item.active::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 4px; background: white; }
-  .nav-icon { font-size: 20px; width: 28px; text-align: center; }
-  .nav-badge { margin-left: auto; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
-  .sidebar-footer { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.12); text-align: center; font-size: 11px; opacity: 0.5; }
+/* ===== Sidebar (PC) ===== */
+.sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, #5e3a50 0%, #8a4f7a 40%, #c97a9c 100%);
+  color: white; display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow-y: auto;
+}
+.sidebar-header { padding: 28px 24px 20px; text-align: center; }
+.sidebar-header .logo-icon { width: 64px; height: 64px; background: rgba(255,255,255,0.18); border-radius: 20px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; backdrop-filter: blur(8px); }
+.sidebar-header h1 { font-size: 20px; font-weight: 600; letter-spacing: 1px; }
+.sidebar-header p { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+.sidebar-clock { padding: 8px 24px 18px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.sidebar-clock .date { font-size: 12px; opacity: 0.7; }
+.sidebar-clock .time { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sidebar-nav { padding: 16px 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; cursor: pointer; transition: all 0.2s; font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.75); position: relative; }
+.nav-item:hover { background: rgba(255,255,255,0.1); color: white; }
+.nav-item.active { background: rgba(255,255,255,0.22); color: white; font-weight: 600; }
+.nav-item.active::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 4px; background: white; }
+.nav-icon { font-size: 20px; width: 28px; text-align: center; }
+.nav-badge { margin-left: auto; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.sidebar-footer { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.12); text-align: center; font-size: 11px; opacity: 0.5; }
 
-  /* ===== Main Content ===== */
-  .main { margin-left: var(--sidebar-w); flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
-  .main-header { padding: 22px 32px; background: var(--card); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-  .main-header h2 { font-size: 18px; font-weight: 600; }
-  .main-header h2 .header-icon { margin-right: 8px; }
-  .main-body { padding: 28px 32px 60px; flex: 1; }
-  .page { display: none; }
-  .page.active { display: block; animation: fadeIn 0.25s; }
-  @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+/* ===== Bottom Bar (Mobile) ===== */
+.bottom-bar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--bottombar-h);
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  z-index: 100;
+  padding: 4px 8px 8px;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -4px 12px rgba(201, 122, 156, 0.08);
+}
+.bottom-item { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1; padding: 4px 0; transition: all 0.2s; color: var(--text-light); font-size: 11px; font-weight: 500; position: relative; border-radius: 12px; }
+.bottom-item .b-icon { font-size: 22px; }
+.bottom-item.active { color: var(--primary-dark); font-weight: 600; }
+.bottom-item.active::after { content: ''; position: absolute; top: -2px; left: 25%; right: 25%; height: 3px; border-radius: 3px; background: var(--primary-dark); }
 
-  /* ===== Buttons ===== */
-  .btn { padding: 9px 18px; border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-  .btn-primary { background: var(--primary-dark); color: white; }
-  .btn-primary:hover { background: var(--accent); }
-  .btn-outline { background: white; color: var(--accent); border: 1px solid var(--border); }
-  .btn-outline:hover { border-color: var(--primary); background: var(--primary-light); }
-  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
-  .btn-danger { color: var(--danger); }
-  .btn-danger:hover { background: #fce8e8; }
+/* ===== Main Content ===== */
+.main { margin-left: var(--sidebar-w); flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
 
-  /* ===== Card ===== */
-  .card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+/* ===== Page Title Banner ===== */
+.page-title {
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+  color: white; display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50; min-height: 54px;
+}
+.page-title .title-left { display: flex; align-items: center; gap: 10px; }
+.page-title .title-icon { font-size: 24px; }
+.page-title .title-text { font-size: 17px; font-weight: 600; }
+.page-title .title-sub { font-size: 11px; opacity: 0.7; margin-top: 1px; }
 
-  /* ===== Calendar ===== */
-  .calendar-wrapper { padding: 24px; }
-  .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .calendar-header h3 { font-size: 17px; font-weight: 600; }
-  .calendar-nav { display: flex; gap: 8px; align-items: center; }
-  .cal-nav-btn { width: 34px; height: 34px; border: 1px solid var(--border); background: white; border-radius: 10px; cursor: pointer; font-size: 15px; color: var(--text); transition: all 0.2s; }
-  .cal-nav-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
-  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-  .cal-day-name { text-align: center; font-size: 12px; color: var(--text-light); padding: 8px 0; font-weight: 600; }
-  .cal-day { aspect-ratio: 1; border: 1px solid var(--border); border-radius: 10px; padding: 4px 6px; cursor: pointer; transition: all 0.15s; display: flex; flex-direction: column; background: white; min-height: 42px; }
-  .cal-day:hover { border-color: var(--primary); background: var(--primary-light); }
-  .cal-day.other-month { opacity: 0.3; }
-  .cal-day.today { background: var(--primary-light); border-color: var(--primary-dark); }
-  .cal-day.selected { background: var(--primary-dark); color: white; border-color: var(--primary-dark); }
-  .cal-day .day-num { font-size: 13px; font-weight: 500; line-height: 1; }
-  .cal-day .day-dots { display: flex; gap: 2px; margin-top: auto; justify-content: center; }
-  .day-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary-dark); }
-  .cal-day.selected .day-dot { background: rgba(255,255,255,0.7); }
+.main-body { padding: 16px 16px 80px; flex: 1; }
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.25s; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
 
-  /* ===== Appointment List ===== */
-  .appt-list { display: flex; flex-direction: column; gap: 8px; }
-  .appt-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--bg); border-radius: 12px; border-left: 3px solid var(--primary); transition: transform 0.15s; }
-  .appt-item:hover { transform: translateX(4px); }
-  .appt-time { font-weight: 700; color: var(--accent); min-width: 60px; font-variant-numeric: tabular-nums; font-size: 14px; }
-  .appt-info { flex: 1; }
-  .appt-info .name { font-weight: 600; font-size: 15px; }
-  .appt-info .service { font-size: 13px; color: var(--text-light); margin-top: 1px; }
-  .appt-status { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
-  .status-pending { background: #fef6e0; color: #b8923a; }
-  .status-confirmed { background: #e6f7ed; color: #4a8a6a; }
-  .status-done { background: #f0e6f7; color: #7a4f8a; }
-  .status-cancelled { background: #fce8e8; color: #b85a5a; }
-  .empty-state { text-align: center; padding: 28px; color: var(--text-light); font-size: 14px; }
-  .empty-state .icon { font-size: 30px; margin-bottom: 6px; opacity: 0.5; }
-  .action-btns { display: flex; gap: 6px; }
+/* ===== Buttons ===== */
+.btn { padding: 8px 14px; border: none; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.btn-primary { background: var(--primary-dark); color: white; }
+.btn-primary:hover { background: var(--accent); }
+.btn-outline { background: white; color: var(--accent); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); background: var(--primary-light); }
+.btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 7px; }
+.btn-danger { color: var(--danger); }
+.btn-danger:hover { background: #fce8e8; }
 
-  /* ===== Todo ===== */
-  .todo-input-bar { display: flex; gap: 10px; margin-bottom: 16px; }
-  .todo-input-bar input[type="text"] { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: var(--bg); transition: border-color 0.2s; }
-  .todo-input-bar input:focus { outline: none; border-color: var(--primary); background: white; }
-  .todo-input-bar select { padding: 10px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; background: white; cursor: pointer; }
-  .todo-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .todo-item { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: var(--card); border-radius: 12px; box-shadow: 0 2px 8px rgba(201, 122, 156, 0.08); transition: all 0.2s; }
-  .todo-item:hover { box-shadow: var(--shadow); }
-  .todo-check { width: 24px; height: 24px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.25s; font-size: 14px; }
-  .todo-check.checked { background: var(--success); border-color: var(--success); color: white; animation: checkPop 0.3s; }
-  @keyframes checkPop { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
-  .todo-text { flex: 1; font-size: 14px; cursor: pointer; }
-  .todo-item.done .todo-text { text-decoration: line-through; color: var(--text-light); }
-  .todo-priority { padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; }
-  .pri-high { background: #fce8e8; color: #b85a5a; }
-  .pri-medium { background: #fef6e0; color: #b8923a; }
-  .pri-low { background: #e6f7ed; color: #4a8a6a; }
-  .todo-delete { opacity: 0; border: none; background: none; cursor: pointer; color: var(--danger); font-size: 16px; transition: opacity 0.2s; }
-  .todo-item:hover .todo-delete { opacity: 1; }
-  .todo-summary-row { display: flex; gap: 16px; margin-bottom: 20px; }
-  .summary-mini { padding: 14px 18px; border-radius: 12px; text-align: center; min-width: 80px; }
-  .summary-mini .num { font-size: 22px; font-weight: 700; }
-  .summary-mini .lbl { font-size: 12px; color: var(--text-light); margin-top: 2px; }
-  .summary-mini.green { background: #e6f7ed; color: #4a8a6a; }
-  .summary-mini.red { background: #fce8e8; color: #b85a5a; }
-  .summary-mini.purple { background: #f0e6f7; color: #7a4f8a; }
+/* ===== Card ===== */
+.card { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
 
-  /* ===== Modal ===== */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(74, 51, 64, 0.45); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
-  .modal-overlay.show { display: flex; animation: fadeIn 0.2s; }
-  .modal { background: white; border-radius: 18px; padding: 28px; width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
-  .modal h3 { font-size: 18px; margin-bottom: 20px; color: var(--accent); }
-  .form-group { margin-bottom: 14px; }
-  .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
-  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--bg); transition: border-color 0.2s; }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: white; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
-  .search-bar { display: flex; gap: 10px; margin-bottom: 14px; }
-  .search-bar input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: var(--bg); }
-  .search-bar input:focus { outline: none; border-color: var(--primary); background: white; }
+/* ===== Calendar ===== */
+.calendar-wrapper { padding: 16px; }
+.calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.calendar-header h3 { font-size: 15px; font-weight: 600; }
+.calendar-nav { display: flex; gap: 6px; align-items: center; }
+.cal-nav-btn { width: 32px; height: 32px; border: 1px solid var(--border); background: white; border-radius: 10px; cursor: pointer; font-size: 14px; color: var(--text); transition: all 0.2s; }
+.cal-nav-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day-name { text-align: center; font-size: 11px; color: var(--text-light); padding: 6px 0; font-weight: 600; }
+.cal-day { aspect-ratio: 1; border: 1px solid var(--border); border-radius: 8px; padding: 3px 4px; cursor: pointer; transition: all 0.15s; display: flex; flex-direction: column; background: white; min-height: 36px; }
+.cal-day:hover { border-color: var(--primary); background: var(--primary-light); }
+.cal-day.other-month { opacity: 0.3; }
+.cal-day.today { background: var(--primary-light); border-color: var(--primary-dark); }
+.cal-day.selected { background: var(--primary-dark); color: white; border-color: var(--primary-dark); }
+.cal-day .day-num { font-size: 12px; font-weight: 500; line-height: 1; }
+.cal-day .day-dots { display: flex; gap: 2px; margin-top: auto; justify-content: center; }
+.day-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--primary-dark); }
+.cal-day.selected .day-dot { background: rgba(255,255,255,0.7); }
 
-  /* Toast */
-  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--accent); color: white; padding: 12px 24px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); opacity: 0; transition: all 0.3s; z-index: 300; }
-  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+/* ===== Appointment List ===== */
+.appt-list { display: flex; flex-direction: column; gap: 6px; }
+.appt-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg); border-radius: 10px; border-left: 3px solid var(--primary); transition: transform 0.15s; }
+.appt-item:hover { transform: translateX(3px); }
+.appt-time { font-weight: 700; color: var(--accent); min-width: 50px; font-variant-numeric: tabular-nums; font-size: 13px; }
+.appt-info { flex: 1; min-width: 0; }
+.appt-info .name { font-weight: 600; font-size: 14px; }
+.appt-info .service { font-size: 12px; color: var(--text-light); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appt-status { padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.status-pending { background: #fef6e0; color: #b8923a; }
+.status-confirmed { background: #e6f7ed; color: #4a8a6a; }
+.status-done { background: #f0e6f7; color: #7a4f8a; }
+.status-cancelled { background: #fce8e8; color: #b85a5a; }
+.empty-state { text-align: center; padding: 20px; color: var(--text-light); font-size: 13px; }
+.empty-state .icon { font-size: 26px; margin-bottom: 4px; opacity: 0.5; }
+.action-btns { display: flex; gap: 4px; }
 
-  /* ===== Responsive ===== */
-  @media (max-width: 768px) {
-    .sidebar { position: fixed; left: -260px; transition: left 0.3s; }
-    .sidebar.open { left: 0; }
-    .main { margin-left: 0; }
-    .mobile-toggle { display: block !important; position: fixed; top: 16px; left: 16px; z-index: 150; width: 40px; height: 40px; background: var(--primary-dark); color: white; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; }
-  }
-  .mobile-toggle { display: none; }
+/* ===== Todo ===== */
+.todo-input-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+.todo-input-bar input[type="text"] { flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: var(--bg); transition: border-color 0.2s; }
+.todo-input-bar input:focus { outline: none; border-color: var(--primary); background: white; }
+.todo-input-bar select { padding: 9px 8px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; background: white; cursor: pointer; }
+.todo-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.todo-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--card); border-radius: 12px; box-shadow: 0 2px 8px rgba(201, 122, 156, 0.08); transition: all 0.2s; }
+.todo-item:hover { box-shadow: var(--shadow); }
+.todo-check { width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 7px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.25s; font-size: 13px; }
+.todo-check.checked { background: var(--success); border-color: var(--success); color: white; animation: checkPop 0.3s; }
+@keyframes checkPop { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.todo-text { flex: 1; font-size: 14px; cursor: pointer; }
+.todo-item.done .todo-text { text-decoration: line-through; color: var(--text-light); }
+.todo-priority { padding: 2px 7px; border-radius: 7px; font-size: 11px; font-weight: 600; }
+.pri-high { background: #fce8e8; color: #b85a5a; }
+.pri-medium { background: #fef6e0; color: #b8923a; }
+.pri-low { background: #e6f7ed; color: #4a8a6a; }
+.todo-delete { opacity: 0; border: none; background: none; cursor: pointer; color: var(--danger); font-size: 15px; transition: opacity 0.2s; }
+.todo-item:hover .todo-delete { opacity: 1; }
+.todo-summary-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.summary-mini { padding: 12px 14px; border-radius: 10px; text-align: center; flex: 1; }
+.summary-mini .num { font-size: 20px; font-weight: 700; }
+.summary-mini .lbl { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.summary-mini.green { background: #e6f7ed; color: #4a8a6a; }
+.summary-mini.red { background: #fce8e8; color: #b85a5a; }
+.summary-mini.purple { background: #f0e6f7; color: #7a4f8a; }
 
-  /* ===== Member Cards ===== */
-  .member-card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
-  .member-card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 22px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.2s, box-shadow 0.2s; overflow: hidden; }
-  .member-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(201, 122, 156, 0.18); }
-  .member-card-header { display: flex; align-items: center; gap: 12px; }
-  .member-avatar { width: 48px; height: 48px; border-radius: 14px; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-  .member-card-name { font-size: 17px; font-weight: 600; }
-  .member-card-phone { font-size: 13px; color: var(--text-light); margin-top: 2px; }
-  .member-card-actions { margin-left: auto; display: flex; gap: 6px; }
-  .member-card-body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-  .member-field { text-align: center; padding: 10px 8px; border-radius: 12px; }
-  .member-field .field-label { font-size: 11px; color: var(--text-light); margin-bottom: 4px; }
-  .member-field .field-value { font-size: 16px; font-weight: 700; }
-  .member-field.money { background: #f0e6f7; }
-  .member-field.money .field-value { color: var(--accent); }
-  .member-field.balance { background: #e6f7ed; }
-  .member-field.balance .field-value { color: #4a8a6a; }
-  .member-field.discount { background: #fef6e0; }
-  .member-field.discount .field-value { color: #b8923a; }
-  .member-field.used { background: #fce8e8; }
-  .member-field.used .field-value { color: #b85a5a; }
+/* ===== Modal ===== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(74, 51, 64, 0.45); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 200; padding: 0; }
+.modal-overlay.show { display: flex; animation: fadeIn 0.2s; }
+.modal { background: white; border-radius: 18px 18px 0 0; padding: 22px 20px 32px; width: 100%; max-width: 480px; max-height: 80vh; overflow-y: auto; box-shadow: 0 -10px 40px rgba(0,0,0,0.15); }
+.modal h3 { font-size: 16px; margin-bottom: 16px; color: var(--accent); }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--text); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--bg); transition: border-color 0.2s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: white; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+.search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.search-bar input { flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: var(--bg); }
+.search-bar input:focus { outline: none; border-color: var(--primary); background: white; }
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(60px); background: var(--accent); color: white; padding: 10px 20px; border-radius: 12px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); opacity: 0; transition: all 0.3s; z-index: 300; white-space: nowrap; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-  /* Usage record section */
-  .usage-section { border-top: 1px solid var(--border); padding-top: 12px; }
-  .usage-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .usage-header h4 { font-size: 14px; font-weight: 600; color: var(--accent); }
-  .usage-list { display: flex; flex-direction: column; gap: 6px; }
-  .usage-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: var(--bg); font-size: 13px; }
-  .usage-row .usage-date { color: var(--text-light); min-width: 80px; font-variant-numeric: tabular-nums; }
-  .usage-row .usage-project { flex: 1; font-weight: 500; }
-  .usage-row .usage-amount { color: #b85a5a; font-weight: 600; min-width: 50px; }
-  .usage-row .usage-balance { color: #4a8a6a; font-weight: 600; min-width: 60px; text-align: right; }
-  .usage-row .usage-del { opacity: 0; border: none; background: none; cursor: pointer; color: var(--danger); font-size: 14px; transition: opacity 0.2s; }
-  .usage-row:hover .usage-del { opacity: 1; }
+/* ===== Member Cards ===== */
+.member-card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.member-card { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s, box-shadow 0.2s; overflow: hidden; }
+.member-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201, 122, 156, 0.18); }
+.member-card-header { display: flex; align-items: center; gap: 10px; }
+.member-avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.member-card-name { font-size: 15px; font-weight: 600; }
+.member-card-phone { font-size: 12px; color: var(--text-light); margin-top: 1px; }
+.member-card-actions { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.member-card-body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.member-field { text-align: center; padding: 8px 6px; border-radius: 10px; }
+.member-field .field-label { font-size: 10px; color: var(--text-light); margin-bottom: 2px; }
+.member-field .field-value { font-size: 15px; font-weight: 700; }
+.member-field.money { background: #f0e6f7; }
+.member-field.money .field-value { color: var(--accent); }
+.member-field.balance { background: #e6f7ed; }
+.member-field.balance .field-value { color: #4a8a6a; }
+.member-field.discount { background: #fef6e0; }
+.member-field.discount .field-value { color: #b8923a; }
+.usage-section { border-top: 1px solid var(--border); padding-top: 10px; }
+.usage-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.usage-header h4 { font-size: 13px; font-weight: 600; color: var(--accent); }
+.usage-list { display: flex; flex-direction: column; gap: 4px; }
+.usage-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--bg); font-size: 12px; }
+.usage-row .usage-date { color: var(--text-light); min-width: 70px; font-variant-numeric: tabular-nums; }
+.usage-row .usage-project { flex: 1; font-weight: 500; }
+.usage-row .usage-amount { color: #b85a5a; font-weight: 600; min-width: 45px; }
+.usage-row .usage-balance { color: #4a8a6a; font-weight: 600; min-width: 50px; text-align: right; }
+.usage-row .usage-del { opacity: 0; border: none; background: none; cursor: pointer; color: var(--danger); font-size: 14px; transition: opacity 0.2s; }
+.usage-row:hover .usage-del { opacity: 1; }
+.member-card-note { font-size: 13px; color: var(--text-light); }
 
-  .member-card-note { font-size: 13px; color: var(--text-light); }
+/* ===== PC Modal Center ===== */
+@media (min-width: 769px) {
+  .modal-overlay { align-items: center; padding: 20px; }
+  .modal { border-radius: 18px; padding: 28px; max-height: 85vh; }
+  .toast { bottom: 30px; }
+}
+
+/* ===== Mobile Overrides ===== */
+@media (max-width: 768px) {
+  .sidebar { display: none !important; }
+  .bottom-bar { display: flex !important; }
+  .main { margin-left: 0; }
+  .main-body { padding: 12px 12px calc(var(--bottombar-h) + 24px); }
+  .member-card-list { grid-template-columns: 1fr; }
+  .member-card-actions { flex-direction: row; gap: 4px; }
+  .page-title { padding: 14px 16px; min-height: 50px; }
+  .page-title .title-text { font-size: 16px; }
+  .page-title .title-icon { font-size: 22px; }
+  .calendar-wrapper { padding: 12px; }
+  .cal-day { padding: 2px 3px; }
+  .cal-day .day-num { font-size: 11px; }
+  .summary-mini .num { font-size: 18px; }
+  .btn { padding: 7px 12px; font-size: 12px; }
+  .btn-sm { padding: 3px 7px; font-size: 11px; }
+  .todo-input-bar input { font-size: 13px; }
+  .usage-row { font-size: 11px; }
+  .usage-row .usage-date { min-width: 60px; }
+}
 </style>
 </head>
 <body>
 
-<button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
-
+<!-- ===== Sidebar (PC) ===== -->
 <div class="sidebar">
   <div class="sidebar-header">
     <div class="logo-icon">💅</div>
@@ -263,12 +276,36 @@
   <div class="sidebar-footer">✨ Ayan Workstation v3.0</div>
 </div>
 
+<!-- ===== Bottom Bar (Mobile) ===== -->
+<div class="bottom-bar">
+  <div class="bottom-item active" data-page="ayan" onclick="switchPage('ayan')">
+    <span class="b-icon">🌸</span><span>啊yan</span>
+  </div>
+  <div class="bottom-item" data-page="aying" onclick="switchPage('aying')">
+    <span class="b-icon">🦋</span><span>啊滢</span>
+  </div>
+  <div class="bottom-item" data-page="member" onclick="switchPage('member')">
+    <span class="b-icon">🎀</span><span>会员</span>
+  </div>
+  <div class="bottom-item" data-page="todo" onclick="switchPage('todo')">
+    <span class="b-icon">📝</span><span>待办</span>
+  </div>
+</div>
+
+<!-- ===== Main ===== -->
 <div class="main">
+
   <!-- 啊yan 预约 -->
   <div class="page active" id="page-ayan">
-    <div class="main-header">
-      <h2><span class="header-icon">🌸</span>啊yan的预约</h2>
-      <button class="btn btn-primary" onclick="openApptModal('ayan')">➕ 新建预约</button>
+    <div class="page-title">
+      <div class="title-left">
+        <span class="title-icon">🌸</span>
+        <div>
+          <div class="title-text">啊yan的预约</div>
+          <div class="title-sub">日历式预约管理</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="openApptModal('ayan')">➕ 新建</button>
     </div>
     <div class="main-body">
       <div class="card">
@@ -277,12 +314,12 @@
             <h3 id="ayanCalTitle">2026年7月</h3>
             <div class="calendar-nav">
               <button class="cal-nav-btn" onclick="changeCalMonth('ayan',-1)">‹</button>
-              <button class="cal-nav-btn" onclick="goCalToday('ayan')">📍</button>
+              <button class="cal-nav-btn" onclick="goCalToday('ayan')">今</button>
               <button class="cal-nav-btn" onclick="changeCalMonth('ayan',1)">›</button>
             </div>
           </div>
           <div class="calendar-grid" id="ayanCalGrid"></div>
-          <div id="ayanDayDetail" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);"></div>
+          <div id="ayanDayDetail" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);"></div>
         </div>
       </div>
     </div>
@@ -290,9 +327,15 @@
 
   <!-- 啊滢 预约 -->
   <div class="page" id="page-aying">
-    <div class="main-header">
-      <h2><span class="header-icon">🦋</span>啊滢的预约</h2>
-      <button class="btn btn-primary" onclick="openApptModal('aying')">➕ 新建预约</button>
+    <div class="page-title">
+      <div class="title-left">
+        <span class="title-icon">🦋</span>
+        <div>
+          <div class="title-text">啊滢的预约</div>
+          <div class="title-sub">日历式预约管理</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="openApptModal('aying')">➕ 新建</button>
     </div>
     <div class="main-body">
       <div class="card">
@@ -301,12 +344,12 @@
             <h3 id="ayingCalTitle">2026年7月</h3>
             <div class="calendar-nav">
               <button class="cal-nav-btn" onclick="changeCalMonth('aying',-1)">‹</button>
-              <button class="cal-nav-btn" onclick="goCalToday('aying')">📍</button>
+              <button class="cal-nav-btn" onclick="goCalToday('aying')">今</button>
               <button class="cal-nav-btn" onclick="changeCalMonth('aying',1)">›</button>
             </div>
           </div>
           <div class="calendar-grid" id="ayingCalGrid"></div>
-          <div id="ayingDayDetail" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);"></div>
+          <div id="ayingDayDetail" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);"></div>
         </div>
       </div>
     </div>
@@ -314,9 +357,15 @@
 
   <!-- 会员信息 -->
   <div class="page" id="page-member">
-    <div class="main-header">
-      <h2><span class="header-icon">🎀</span>会员信息</h2>
-      <button class="btn btn-primary" onclick="openMemberModal()">➕ 新增会员</button>
+    <div class="page-title">
+      <div class="title-left">
+        <span class="title-icon">🎀</span>
+        <div>
+          <div class="title-text">会员信息</div>
+          <div class="title-sub">会员管理与消费记录</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="openMemberModal()">➕ 新增</button>
     </div>
     <div class="main-body">
       <div class="search-bar">
@@ -328,8 +377,14 @@
 
   <!-- 今日待办 -->
   <div class="page" id="page-todo">
-    <div class="main-header">
-      <h2><span class="header-icon">📝</span>今日待办</h2>
+    <div class="page-title">
+      <div class="title-left">
+        <span class="title-icon">📝</span>
+        <div>
+          <div class="title-text">今日待办</div>
+          <div class="title-sub">每日任务清单</div>
+        </div>
+      </div>
     </div>
     <div class="main-body">
       <div class="todo-summary-row">
@@ -337,7 +392,7 @@
         <div class="summary-mini red"><div class="num" id="todoPending">0</div><div class="lbl">未完成</div></div>
         <div class="summary-mini purple"><div class="num" id="todoTotal">0</div><div class="lbl">总计</div></div>
       </div>
-      <div class="card" style="padding:22px;">
+      <div class="card" style="padding:18px;">
         <div class="todo-input-bar">
           <input type="text" id="todoInput" placeholder="添加一项待办..." onkeydown="if(event.key==='Enter') addTodo()">
           <select id="todoPriority"><option value="low">🔵 低</option><option value="medium" selected>🟡 中</option><option value="high">🔴 高</option></select>
@@ -347,6 +402,7 @@
       </div>
     </div>
   </div>
+
 </div>
 
 <!-- Appointment Modal -->
@@ -394,7 +450,7 @@
   </div>
 </div>
 
-<!-- Usage Modal (添加消费记录) -->
+<!-- Usage Modal -->
 <div class="modal-overlay" id="usageModal">
   <div class="modal">
     <h3 id="usageModalTitle">添加消费记录</h3>
@@ -410,11 +466,12 @@
       <div class="form-group"><label>折扣后实付 (¥)</label><input type="number" id="usageActual" placeholder="自动计算，也可手动修改"></div>
     </div>
     <div class="form-group"><label>备注</label><input type="text" id="usageNote" placeholder="可选备注"></div>
-    <div style="margin-top:12px;padding:10px;border-radius:10px;background:#e6f7ed;font-size:13px;color:#4a8a6a;" id="usageBalanceHint"></div>
+    <div style="margin-top:10px;padding:10px;border-radius:10px;background:#e6f7ed;font-size:13px;color:#4a8a6a;" id="usageBalanceHint"></div>
     <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('usageModal')">取消</button><button class="btn btn-primary" onclick="saveUsage()">保存</button></div>
   </div>
 </div>
 
+<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
@@ -422,53 +479,34 @@ const KEY = 'ayan_ws_v3';
 const todayStr = fmtDate(new Date());
 
 let S = {
-  ayanAppts: [],
-  ayingAppts: [],
-  members: [],      // { id, name, phone, charge, discount, note, usages:[{id,date,project,amount,actual,afterBalance,note}] }
-  todos: [],
+  ayanAppts: [], ayingAppts: [], members: [], todos: [],
   currentPage: 'ayan',
   ayanCalDate: new Date().toISOString(),
   ayingCalDate: new Date().toISOString(),
-  ayanSelected: todayStr,
-  ayingSelected: todayStr,
+  ayanSelected: todayStr, ayingSelected: todayStr,
 };
 
 function seed() {
-  const t = new Date();
-  const ds = fmtDate(t);
-  const tm = new Date(t); tm.setDate(t.getDate()+1);
-  const ds2 = fmtDate(tm);
-
+  const t = new Date(); const ds = fmtDate(t);
+  const tm = new Date(t); tm.setDate(t.getDate()+1); const ds2 = fmtDate(tm);
   S.ayanAppts = [
     { id:1, name:'小林', phone:'138****6688', service:'法式美甲', date:ds, time:'10:30', status:'confirmed', price:168, note:'喜欢淡粉色系' },
     { id:2, name:'王女士', phone:'139****2233', service:'光疗甲', date:ds, time:'14:00', status:'confirmed', price:288, note:'' },
     { id:3, name:'Anna', phone:'137****8899', service:'手绘花纹', date:ds, time:'16:30', status:'pending', price:358, note:'指定樱花图案' },
     { id:4, name:'陈小姐', phone:'135****1100', service:'足部美甲', date:ds2, time:'11:00', status:'confirmed', price:198, note:'' },
   ];
-
   S.ayingAppts = [
     { id:5, name:'丽丽', phone:'136****5544', service:'渐变美甲', date:ds, time:'09:30', status:'confirmed', price:188, note:'' },
     { id:6, name:'张姐', phone:'158****3322', service:'纯色美甲', date:ds, time:'13:00', status:'pending', price:98, note:'要深红色' },
     { id:7, name:'Mia', phone:'188****7700', service:'贴片美甲', date:ds2, time:'15:30', status:'confirmed', price:258, note:'' },
   ];
-
   S.members = [
-    { id:1, name:'小林', phone:'138****6688', charge:2000, discount:'8折', note:'对某些金属过敏', usages:[
-      { id:101, date:ds, project:'法式美甲', amount:168, actual:134, afterBalance:1866, note:'' },
-    ]},
-    { id:2, name:'王女士', phone:'139****2233', charge:5000, discount:'7折', note:'VIP客户', usages:[
-      { id:201, date:'2026-07-15', project:'光疗甲', amount:288, actual:202, afterBalance:4798, note:'' },
-      { id:202, date:'2026-07-22', project:'手绘花纹', amount:358, actual:251, afterBalance:4547, note:'' },
-    ]},
-    { id:3, name:'Anna', phone:'137****8899', charge:1000, discount:'9折', note:'喜欢日系风格', usages:[
-      { id:301, date:'2026-07-18', project:'渐变美甲', amount:188, actual:169, afterBalance:831, note:'' },
-    ]},
+    { id:1, name:'小林', phone:'138****6688', charge:2000, discount:'8折', note:'对某些金属过敏', usages:[ { id:101, date:ds, project:'法式美甲', amount:168, actual:134, afterBalance:1866, note:'' } ] },
+    { id:2, name:'王女士', phone:'139****2233', charge:5000, discount:'7折', note:'VIP客户', usages:[ { id:201, date:'2026-07-15', project:'光疗甲', amount:288, actual:202, afterBalance:4798, note:'' }, { id:202, date:'2026-07-22', project:'手绘花纹', amount:358, actual:251, afterBalance:4547, note:'' } ] },
+    { id:3, name:'Anna', phone:'137****8899', charge:1000, discount:'9折', note:'喜欢日系风格', usages:[ { id:301, date:'2026-07-18', project:'渐变美甲', amount:188, actual:169, afterBalance:831, note:'' } ] },
     { id:4, name:'陈小姐', phone:'135****1100', charge:200, discount:'无', note:'', usages:[] },
-    { id:5, name:'丽丽', phone:'136****5544', charge:1500, discount:'8.5折', note:'喜欢亮色', usages:[
-      { id:501, date:ds, project:'渐变美甲', amount:188, actual:160, afterBalance:1340, note:'' },
-    ]},
+    { id:5, name:'丽丽', phone:'136****5544', charge:1500, discount:'8.5折', note:'喜欢亮色', usages:[ { id:501, date:ds, project:'渐变美甲', amount:188, actual:160, afterBalance:1340, note:'' } ] },
   ];
-
   S.todos = [
     { id:1, text:'确认下午Anna的预约', priority:'high', done:false },
     { id:2, text:'补充光疗胶库存（透白色）', priority:'medium', done:false },
@@ -480,21 +518,15 @@ function seed() {
 function fmtDate(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function statusText(s) { return {pending:'待确认',confirmed:'已确认',done:'已完成',cancelled:'已取消'}[s]||s; }
 function priText(p) { return {high:'高',medium:'中',low:'低'}[p]||p; }
-
-// 计算会员当前余额：充值金额 - 所有消费的实际金额之和
 function calcBalance(m) { return (m.charge||0) - (m.usages||[]).reduce((s,u) => s + (u.actual||0), 0); }
 function totalUsed(m) { return (m.usages||[]).reduce((s,u) => s + (u.actual||0), 0); }
-
-// 解析折扣文字为数值，如 "8折" → 0.8, "8.5折" → 0.85, "无" → 1
 function parseDiscount(d) {
   if (!d || d==='无') return 1;
   const match = d.match(/([\d.]+)折/);
   if (match) return parseFloat(match[1]) / 10;
   return 1;
 }
-
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
-
 function load() {
   const s = localStorage.getItem(KEY);
   if (s) {
@@ -502,11 +534,9 @@ function load() {
     S = { ...S, ...parsed };
     S.ayanCalDate = new Date(S.ayanCalDate || new Date());
     S.ayingCalDate = new Date(S.ayingCalDate || new Date());
-    // 兼容旧数据
     S.members.forEach(m => { if (!m.usages) m.usages = []; if (!m.discount) m.discount = '无'; });
   } else { seed(); save(); }
 }
-
 function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 document.querySelectorAll('.modal-overlay').forEach(m => { m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); }); });
@@ -514,8 +544,8 @@ document.querySelectorAll('.modal-overlay').forEach(m => { m.addEventListener('c
 function switchPage(page) {
   S.currentPage = page;
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  document.querySelectorAll('.bottom-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-'+page));
-  document.querySelector('.sidebar').classList.remove('open');
 }
 
 function updateClock() {
@@ -530,64 +560,43 @@ function renderCalendar(owner) {
   const d = new Date(S[owner+'CalDate']);
   const y = d.getFullYear(), m = d.getMonth();
   document.getElementById(owner+'CalTitle').textContent = `${y}年${m+1}月`;
-
-  const firstDay = new Date(y, m, 1);
-  const lastDay = new Date(y, m+1, 0);
-  const startWd = firstDay.getDay();
-  const daysInM = lastDay.getDate();
-  const prevLast = new Date(y, m, 0).getDate();
-  const appts = S[owner+'Appts'];
-  const selDate = S[owner+'Selected'] || todayStr;
-
+  const firstDay = new Date(y, m, 1); const lastDay = new Date(y, m+1, 0);
+  const startWd = firstDay.getDay(); const daysInM = lastDay.getDate(); const prevLast = new Date(y, m, 0).getDate();
+  const appts = S[owner+'Appts']; const selDate = S[owner+'Selected'] || todayStr;
   let html = '';
   ['日','一','二','三','四','五','六'].forEach(w => html += `<div class="cal-day-name">${w}</div>`);
-
   for (let i = startWd-1; i >= 0; i--) {
-    const day = prevLast - i;
-    const pm = m===0?11:m-1; const py = m===0?y-1:y;
-    const ds = fmtDate(new Date(py, pm, day));
+    const day = prevLast - i; const pm = m===0?11:m-1; const py = m===0?y-1:y; const ds = fmtDate(new Date(py, pm, day));
     const cnt = appts.filter(a => a.date===ds && a.status!=='cancelled').length;
     html += `<div class="cal-day other-month" onclick="selectCalDate('${owner}','${ds}')"><div class="day-num">${day}</div>${cnt?`<div class="day-dots">${'<div class="day-dot"></div>'.repeat(Math.min(cnt,3))}</div>`:''}</div>`;
   }
-
   for (let day = 1; day <= daysInM; day++) {
-    const ds = fmtDate(new Date(y, m, day));
-    const cnt = appts.filter(a => a.date===ds && a.status!=='cancelled').length;
+    const ds = fmtDate(new Date(y, m, day)); const cnt = appts.filter(a => a.date===ds && a.status!=='cancelled').length;
     const cls = ['cal-day']; if (ds===todayStr) cls.push('today'); if (ds===selDate) cls.push('selected');
     html += `<div class="${cls.join(' ')}" onclick="selectCalDate('${owner}','${ds}')"><div class="day-num">${day}</div>${cnt?`<div class="day-dots">${'<div class="day-dot"></div>'.repeat(Math.min(cnt,3))}</div>`:''}</div>`;
   }
-
-  const totalCells = startWd + daysInM;
-  const remain = (7 - totalCells%7)%7;
+  const totalCells = startWd + daysInM; const remain = (7 - totalCells%7)%7;
   for (let day = 1; day <= remain; day++) {
-    const nm = m===11?0:m+1; const ny = m===11?y+1:y;
-    const ds = fmtDate(new Date(ny, nm, day));
+    const nm = m===11?0:m+1; const ny = m===11?y+1:y; const ds = fmtDate(new Date(ny, nm, day));
     const cnt = appts.filter(a => a.date===ds && a.status!=='cancelled').length;
     html += `<div class="cal-day other-month" onclick="selectCalDate('${owner}','${ds}')"><div class="day-num">${day}</div>${cnt?`<div class="day-dots">${'<div class="day-dot"></div>'.repeat(Math.min(cnt,3))}</div>`:''}</div>`;
   }
-
   document.getElementById(owner+'CalGrid').innerHTML = html;
   renderDayDetail(owner);
 }
-
 function selectCalDate(owner, ds) { S[owner+'Selected'] = ds; renderCalendar(owner); }
 function changeCalMonth(owner, delta) { const d = new Date(S[owner+'CalDate']); d.setMonth(d.getMonth()+delta); S[owner+'CalDate'] = d.toISOString(); save(); renderCalendar(owner); }
 function goCalToday(owner) { S[owner+'CalDate'] = new Date().toISOString(); S[owner+'Selected'] = todayStr; save(); renderCalendar(owner); }
-
 function renderDayDetail(owner) {
   const ds = S[owner+'Selected'] || todayStr;
   const appts = S[owner+'Appts'].filter(a => a.date===ds).sort((a,b) => a.time.localeCompare(b.time));
   const el = document.getElementById(owner+'DayDetail');
-  const d = new Date(ds);
-  const label = owner==='ayan'?'🌸':'🦋';
-  let html = `<h4 style="font-size:15px;color:var(--accent);margin-bottom:12px;">${label} ${d.getMonth()+1}月${d.getDate()}日预约（共 ${appts.length} 个）</h4>`;
-  if (!appts.length) {
-    html += `<div class="empty-state"><div class="icon">${label}</div>当日暂无预约，<a href="#" onclick="openApptModal('${owner}','','${ds}');return false;" style="color:var(--accent);">点击添加</a></div>`;
-  } else {
+  const d = new Date(ds); const label = owner==='ayan'?'🌸':'🦋';
+  let html = `<h4 style="font-size:14px;color:var(--accent);margin-bottom:10px;">${label} ${d.getMonth()+1}月${d.getDate()}日预约（共 ${appts.length} 个）</h4>`;
+  if (!appts.length) html += `<div class="empty-state"><div class="icon">${label}</div>当日暂无预约，<a href="#" onclick="openApptModal('${owner}','','${ds}');return false;" style="color:var(--accent);">点击添加</a></div>`;
+  else {
     html += '<div class="appt-list">';
-    appts.forEach(a => {
-      html += `<div class="appt-item"><div class="appt-time">${a.time}</div><div class="appt-info"><div class="name">${a.name}</div><div class="service">${a.service||'未选择'}${a.price?' · ¥'+a.price:''}${a.note?' · '+a.note:''}</div></div><span class="appt-status status-${a.status}">${statusText(a.status)}</span><div class="action-btns"><button class="btn btn-sm btn-outline" onclick="openApptModal('${owner}',${a.id})">编辑</button><button class="btn btn-sm btn-outline btn-danger" onclick="deleteAppt('${owner}',${a.id})">删除</button></div></div>`;
-    });
+    appts.forEach(a => html += `<div class="appt-item"><div class="appt-time">${a.time}</div><div class="appt-info"><div class="name">${a.name}</div><div class="service">${a.service||'未选择'}${a.price?' · ¥'+a.price:''}${a.note?' · '+a.note:''}</div></div><span class="appt-status status-${a.status}">${statusText(a.status)}</span><div class="action-btns"><button class="btn btn-sm btn-outline" onclick="openApptModal('${owner}',${a.id})">编辑</button><button class="btn btn-sm btn-outline btn-danger" onclick="deleteAppt('${owner}',${a.id})">删除</button></div></div>`);
     html += '</div>';
   }
   el.innerHTML = html;
@@ -595,39 +604,26 @@ function renderDayDetail(owner) {
 
 // ===== Appt CRUD =====
 function openApptModal(owner, id, presetDate) {
-  document.getElementById('apptOwner').value = owner;
-  document.getElementById('apptId').value = id||'';
+  document.getElementById('apptOwner').value = owner; document.getElementById('apptId').value = id||'';
   if (id) {
-    const a = S[owner+'Appts'].find(x => x.id===id);
-    if (!a) return;
+    const a = S[owner+'Appts'].find(x => x.id===id); if (!a) return;
     document.getElementById('apptModalTitle').textContent = '编辑预约 - ' + (owner==='ayan'?'🌸啊yan':'🦋啊滢');
-    document.getElementById('apptName').value = a.name;
-    document.getElementById('apptPhone').value = a.phone||'';
-    document.getElementById('apptService').value = a.service||'';
-    document.getElementById('apptDate').value = a.date;
-    document.getElementById('apptTime').value = a.time;
-    document.getElementById('apptStatus').value = a.status;
-    document.getElementById('apptPrice').value = a.price||'';
-    document.getElementById('apptNote').value = a.note||'';
+    document.getElementById('apptName').value = a.name; document.getElementById('apptPhone').value = a.phone||''; document.getElementById('apptService').value = a.service||'';
+    document.getElementById('apptDate').value = a.date; document.getElementById('apptTime').value = a.time; document.getElementById('apptStatus').value = a.status;
+    document.getElementById('apptPrice').value = a.price||''; document.getElementById('apptNote').value = a.note||'';
   } else {
     document.getElementById('apptModalTitle').textContent = '新建预约 - ' + (owner==='ayan'?'🌸啊yan':'🦋啊滢');
-    document.getElementById('apptName').value = '';
-    document.getElementById('apptPhone').value = '';
-    document.getElementById('apptService').value = '';
-    document.getElementById('apptStatus').value = 'pending';
-    document.getElementById('apptPrice').value = '';
-    document.getElementById('apptNote').value = '';
+    document.getElementById('apptName').value = ''; document.getElementById('apptPhone').value = ''; document.getElementById('apptService').value = '';
+    document.getElementById('apptStatus').value = 'pending'; document.getElementById('apptPrice').value = ''; document.getElementById('apptNote').value = '';
     document.getElementById('apptDate').value = presetDate || S[owner+'Selected'] || todayStr;
     document.getElementById('apptTime').value = String(new Date().getHours()).padStart(2,'0')+':00';
   }
   document.getElementById('apptModal').classList.add('show');
 }
-
 function saveAppt() {
   const owner = document.getElementById('apptOwner').value;
   const name = document.getElementById('apptName').value.trim();
-  const date = document.getElementById('apptDate').value;
-  const time = document.getElementById('apptTime').value;
+  const date = document.getElementById('apptDate').value; const time = document.getElementById('apptTime').value;
   if (!name || !date || !time) { showToast('请填写顾客姓名、日期和时间'); return; }
   const id = document.getElementById('apptId').value;
   const data = { name, date, time, phone: document.getElementById('apptPhone').value.trim(), service: document.getElementById('apptService').value, status: document.getElementById('apptStatus').value, price: Number(document.getElementById('apptPrice').value)||0, note: document.getElementById('apptNote').value.trim() };
@@ -635,7 +631,6 @@ function saveAppt() {
   else { data.id = Date.now(); S[owner+'Appts'].push(data); showToast('预约已创建 ✨'); }
   save(); closeModal('apptModal'); renderAll();
 }
-
 function deleteAppt(owner, id) { if (!confirm('确定删除该预约吗？')) return; S[owner+'Appts'] = S[owner+'Appts'].filter(a => a.id!==id); save(); renderAll(); showToast('已删除'); }
 
 // ===== Members =====
@@ -643,179 +638,91 @@ function renderMembers() {
   const kw = document.getElementById('memberSearch').value.trim().toLowerCase();
   let members = S.members;
   if (kw) members = members.filter(m => m.name.toLowerCase().includes(kw) || (m.phone||'').includes(kw));
-
   const el = document.getElementById('memberCardList');
   if (!members.length) { el.innerHTML = '<div class="empty-state"><div class="icon">🎀</div>暂无会员记录</div>'; return; }
-
   el.innerHTML = members.map(m => {
-    const bal = calcBalance(m);
-    const used = totalUsed(m);
+    const bal = calcBalance(m); const used = totalUsed(m);
     const usageHtml = (m.usages||[]).length
-      ? (m.usages||[]).map(u => `
-        <div class="usage-row">
-          <span class="usage-date">${u.date}</span>
-          <span class="usage-project">${u.project}</span>
-          <span class="usage-amount">-¥${u.actual}</span>
-          <span class="usage-balance">余额¥${u.afterBalance}</span>
-          <button class="usage-del" onclick="deleteUsage(${m.id},${u.id})">✕</button>
-        </div>`).join('')
-      : '<div style="text-align:center;padding:6px;color:var(--text-light);font-size:13px;">暂无消费记录</div>';
-
-    return `<div class="member-card">
-      <div class="member-card-header">
-        <div class="member-avatar">🎀</div>
-        <div>
-          <div class="member-card-name">${m.name}</div>
-          <div class="member-card-phone">${m.phone||'未填写'}</div>
-        </div>
-        <div class="member-card-actions">
-          <button class="btn btn-sm btn-outline" onclick="openUsageModal(${m.id})">➕消费</button>
-          <button class="btn btn-sm btn-outline" onclick="openMemberModal(${m.id})">编辑</button>
-          <button class="btn btn-sm btn-outline btn-danger" onclick="deleteMember(${m.id})">删除</button>
-        </div>
-      </div>
-      <div class="member-card-body">
-        <div class="member-field money"><div class="field-label">充值金额</div><div class="field-value">¥${m.charge||0}</div></div>
-        <div class="member-field balance"><div class="field-label">当前余额</div><div class="field-value">¥${bal}</div></div>
-        <div class="member-field discount"><div class="field-label">充值折扣</div><div class="field-value">${m.discount||'无'}</div></div>
-      </div>
-      <div class="usage-section">
-        <div class="usage-header">
-          <h4>📋 消费记录（已消费 ¥${used}）</h4>
-        </div>
-        <div class="usage-list">${usageHtml}</div>
-      </div>
-      ${m.note ? `<div class="member-card-note">💬 ${m.note}</div>` : ''}
-    </div>`;
+      ? (m.usages||[]).map(u => `<div class="usage-row"><span class="usage-date">${u.date}</span><span class="usage-project">${u.project}</span><span class="usage-amount">-¥${u.actual}</span><span class="usage-balance">余¥${u.afterBalance}</span><button class="usage-del" onclick="deleteUsage(${m.id},${u.id})">✕</button></div>`).join('')
+      : '<div style="text-align:center;padding:6px;color:var(--text-light);font-size:12px;">暂无消费记录</div>';
+    return `<div class="member-card"><div class="member-card-header"><div class="member-avatar">🎀</div><div><div class="member-card-name">${m.name}</div><div class="member-card-phone">${m.phone||'未填写'}</div></div><div class="member-card-actions"><button class="btn btn-sm btn-outline" onclick="openUsageModal(${m.id})">➕消费</button><button class="btn btn-sm btn-outline" onclick="openMemberModal(${m.id})">编辑</button><button class="btn btn-sm btn-outline btn-danger" onclick="deleteMember(${m.id})">删除</button></div></div><div class="member-card-body"><div class="member-field money"><div class="field-label">充值金额</div><div class="field-value">¥${m.charge||0}</div></div><div class="member-field balance"><div class="field-label">当前余额</div><div class="field-value">¥${bal}</div></div><div class="member-field discount"><div class="field-label">充值折扣</div><div class="field-value">${m.discount||'无'}</div></div></div><div class="usage-section"><div class="usage-header"><h4>📋 消费记录（已消费 ¥${used}）</h4></div><div class="usage-list">${usageHtml}</div></div>${m.note ? `<div class="member-card-note">💬 ${m.note}</div>` : ''}</div>`;
   }).join('');
 }
-
 function openMemberModal(id) {
   document.getElementById('memberId').value = id||'';
   if (id) {
-    const m = S.members.find(x => x.id===id);
-    if (!m) return;
+    const m = S.members.find(x => x.id===id); if (!m) return;
     document.getElementById('memberModalTitle').textContent = '编辑会员';
-    document.getElementById('memberName').value = m.name;
-    document.getElementById('memberPhone').value = m.phone||'';
-    document.getElementById('memberCharge').value = m.charge||0;
-    document.getElementById('memberDiscount').value = m.discount||'';
-    document.getElementById('memberNote').value = m.note||'';
+    document.getElementById('memberName').value = m.name; document.getElementById('memberPhone').value = m.phone||''; document.getElementById('memberCharge').value = m.charge||0;
+    document.getElementById('memberDiscount').value = m.discount||''; document.getElementById('memberNote').value = m.note||'';
   } else {
     document.getElementById('memberModalTitle').textContent = '新增会员';
-    document.getElementById('memberName').value = '';
-    document.getElementById('memberPhone').value = '';
-    document.getElementById('memberCharge').value = 0;
-    document.getElementById('memberDiscount').value = '';
-    document.getElementById('memberNote').value = '';
+    document.getElementById('memberName').value = ''; document.getElementById('memberPhone').value = ''; document.getElementById('memberCharge').value = 0;
+    document.getElementById('memberDiscount').value = ''; document.getElementById('memberNote').value = '';
   }
   document.getElementById('memberModal').classList.add('show');
 }
-
 function saveMember() {
   const name = document.getElementById('memberName').value.trim();
   if (!name) { showToast('请填写客户名字'); return; }
   const id = document.getElementById('memberId').value;
   const data = { name, phone: document.getElementById('memberPhone').value.trim(), charge: Number(document.getElementById('memberCharge').value)||0, discount: document.getElementById('memberDiscount').value.trim(), note: document.getElementById('memberNote').value.trim() };
-  if (id) {
-    const idx = S.members.findIndex(m => m.id===Number(id));
-    S.members[idx] = { ...S.members[idx], ...data };
-    showToast('会员信息已更新 ✨');
-  } else {
-    data.id = Date.now(); data.usages = [];
-    S.members.push(data);
-    showToast('会员已添加 ✨');
-  }
+  if (id) { const idx = S.members.findIndex(m => m.id===Number(id)); S.members[idx] = { ...S.members[idx], ...data }; showToast('会员信息已更新 ✨'); }
+  else { data.id = Date.now(); data.usages = []; S.members.push(data); showToast('会员已添加 ✨'); }
   save(); closeModal('memberModal'); renderAll();
 }
-
 function deleteMember(id) { if (!confirm('确定删除该会员吗？')) return; S.members = S.members.filter(m => m.id!==id); save(); renderAll(); showToast('已删除'); }
 
 // ===== Usage CRUD =====
 function openUsageModal(memberId) {
   document.getElementById('usageMemberId').value = memberId;
-  const m = S.members.find(x => x.id===memberId);
-  if (!m) return;
+  const m = S.members.find(x => x.id===memberId); if (!m) return;
   document.getElementById('usageModalTitle').textContent = `添加消费记录 - 🎀${m.name}`;
-  document.getElementById('usageDate').value = todayStr;
-  document.getElementById('usageProject').value = '';
-  document.getElementById('usageAmount').value = '';
-  document.getElementById('usageActual').value = '';
-  document.getElementById('usageNote').value = '';
-  // 更新余额提示
+  document.getElementById('usageDate').value = todayStr; document.getElementById('usageProject').value = '';
+  document.getElementById('usageAmount').value = ''; document.getElementById('usageActual').value = ''; document.getElementById('usageNote').value = '';
   updateUsageHint(memberId);
-  // 自动计算折扣后金额
-  document.getElementById('usageAmount').oninput = () => {
-    const amount = Number(document.getElementById('usageAmount').value) || 0;
-    const rate = parseDiscount(m.discount);
-    document.getElementById('usageActual').value = Math.round(amount * rate);
-    updateUsageHint(memberId);
-  };
+  document.getElementById('usageAmount').oninput = () => { const amount = Number(document.getElementById('usageAmount').value) || 0; const rate = parseDiscount(m.discount); document.getElementById('usageActual').value = Math.round(amount * rate); updateUsageHint(memberId); };
   document.getElementById('usageActual').oninput = () => { updateUsageHint(memberId); };
   document.getElementById('usageModal').classList.add('show');
 }
-
 function updateUsageHint(memberId) {
-  const m = S.members.find(x => x.id===memberId);
-  if (!m) return;
-  const currentBal = calcBalance(m);
-  const actual = Number(document.getElementById('usageActual').value) || 0;
+  const m = S.members.find(x => x.id===memberId); if (!m) return;
+  const currentBal = calcBalance(m); const actual = Number(document.getElementById('usageActual').value) || 0;
   const afterBal = currentBal - actual;
   document.getElementById('usageBalanceHint').textContent = `当前余额 ¥${currentBal} → 本次消费 ¥${actual} → 消费后余额 ¥${afterBal}`;
 }
-
 function saveUsage() {
   const memberId = Number(document.getElementById('usageMemberId').value);
-  const m = S.members.find(x => x.id===memberId);
-  if (!m) return;
-  const date = document.getElementById('usageDate').value;
-  const project = document.getElementById('usageProject').value;
+  const m = S.members.find(x => x.id===memberId); if (!m) return;
+  const date = document.getElementById('usageDate').value; const project = document.getElementById('usageProject').value;
   const amount = Number(document.getElementById('usageAmount').value) || 0;
   const actual = Number(document.getElementById('usageActual').value) || Math.round(amount * parseDiscount(m.discount));
   if (!date || !project || !amount) { showToast('请填写日期、项目和金额'); return; }
-
   const afterBalance = calcBalance(m) - actual;
   if (afterBalance < 0) { showToast('余额不足！当前余额 ¥' + calcBalance(m)); return; }
-
   const usage = { id: Date.now(), date, project, amount, actual, afterBalance, note: document.getElementById('usageNote').value.trim() };
-  m.usages.push(usage);
-  save(); closeModal('usageModal'); renderAll();
+  m.usages.push(usage); save(); closeModal('usageModal'); renderAll();
   showToast(`消费记录已添加，余额 ¥${afterBalance} ✨`);
 }
-
 function deleteUsage(memberId, usageId) {
   if (!confirm('确定删除该消费记录吗？删除后余额将自动重新计算。')) return;
-  const m = S.members.find(x => x.id===memberId);
-  if (!m) return;
-  m.usages = m.usages.filter(u => u.id!==usageId);
-  // 重新计算所有 afterBalance
-  recalcAfterBalances(m);
-  save(); renderAll(); showToast('记录已删除，余额已重新计算');
+  const m = S.members.find(x => x.id===memberId); if (!m) return;
+  m.usages = m.usages.filter(u => u.id!==usageId); recalcAfterBalances(m); save(); renderAll(); showToast('记录已删除，余额已重新计算');
 }
-
 function recalcAfterBalances(m) {
   let bal = m.charge || 0;
-  (m.usages||[]).forEach(u => {
-    bal -= (u.actual || 0);
-    u.afterBalance = bal;
-  });
+  (m.usages||[]).forEach(u => { bal -= (u.actual || 0); u.afterBalance = bal; });
 }
 
 // ===== Todo =====
 function renderTodos() {
-  const todos = S.todos;
-  const done = todos.filter(t => t.done).length;
-  const pending = todos.filter(t => !t.done).length;
-  const total = todos.length;
-  document.getElementById('todoDone').textContent = done;
-  document.getElementById('todoPending').textContent = pending;
-  document.getElementById('todoTotal').textContent = total;
+  const todos = S.todos; const done = todos.filter(t => t.done).length; const pending = todos.filter(t => !t.done).length; const total = todos.length;
+  document.getElementById('todoDone').textContent = done; document.getElementById('todoPending').textContent = pending; document.getElementById('todoTotal').textContent = total;
   const sorted = [...todos].sort((a,b) => { if (a.done!==b.done) return a.done?1:-1; const o={high:0,medium:1,low:2}; return o[a.priority]-o[b.priority]; });
   const list = document.getElementById('todoList');
   if (!sorted.length) { list.innerHTML = '<div class="empty-state"><div class="icon">📝</div>暂无待办，添加一项吧~</div>'; }
   else { list.innerHTML = sorted.map(t => `<li class="todo-item ${t.done?'done':''}"><div class="todo-check ${t.done?'checked':''}" onclick="toggleTodo(${t.id})">${t.done?'✓':''}</div><span class="todo-text" onclick="toggleTodo(${t.id})">${t.text}</span><span class="todo-priority pri-${t.priority}">${priText(t.priority)}</span><button class="todo-delete" onclick="deleteTodo(${t.id})">✕</button></li>`).join(''); }
 }
-
 function addTodo() { const input = document.getElementById('todoInput'); const text = input.value.trim(); if (!text) return; S.todos.push({ id: Date.now(), text, priority: document.getElementById('todoPriority').value, done: false }); input.value = ''; save(); renderAll(); showToast('待办已添加 ✨'); }
 function toggleTodo(id) { const t = S.todos.find(x => x.id===id); if (t) { t.done = !t.done; save(); renderAll(); } }
 function deleteTodo(id) { S.todos = S.todos.filter(t => t.id!==id); save(); renderAll(); }
@@ -826,7 +733,6 @@ function updateBadges() {
   document.getElementById('memberBadge').textContent = S.members.length;
   document.getElementById('todoBadge').textContent = S.todos.filter(t => !t.done).length;
 }
-
 function renderAll() { renderCalendar('ayan'); renderCalendar('aying'); renderMembers(); renderTodos(); updateBadges(); }
 
 load(); updateClock(); setInterval(updateClock, 1000);
@@ -836,76 +742,9 @@ renderAll();
 
 // ===== PWA Service Worker =====
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').then(reg => {
-    console.log('SW registered:', reg.scope);
-  }).catch(err => { console.warn('SW registration failed:', err); });
-}
-
-// ===== PWA Install =====
-function isStandalone() {
-  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-}
-
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
-
-function triggerInstall() {
-  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(c => { if(c.outcome==='accepted') showToast('安装成功 ✨'); deferredPrompt=null; hideInstallHint(); }); }
-  else { showInstallGuide(); }
-}
-
-function showInstallGuide() { document.getElementById('installGuide').classList.add('show'); }
-function hideInstallGuide() { document.getElementById('installGuide').classList.remove('show'); }
-function hideInstallHint() { const h=document.getElementById('installHint'); if(h) h.classList.remove('show'); }
-
-if (!isStandalone()) {
-  let shown = false;
-  document.addEventListener('click', () => { if(shown) return; shown=true; setTimeout(()=>{ const h=document.getElementById('installHint'); if(h) h.classList.add('show'); },2000); }, {once:true});
+  navigator.serviceWorker.register('./sw.js').then(reg => { console.log('SW registered:', reg.scope); }).catch(err => { console.warn('SW registration failed:', err); });
 }
 </script>
-
-<!-- Install Hint Banner -->
-<div id="installHint" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--accent);color:white;padding:14px 24px;border-radius:14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,0.25);z-index:250;display:flex;align-items:center;gap:10px;transition:all 0.4s;cursor:pointer;max-width:90vw;" onclick="triggerInstall()">
-  <span style="font-size:18px;">📱</span>
-  <span>添加到手机桌面，像App一样使用</span>
-  <span style="font-size:16px;font-weight:700;margin-left:4px;">→</span>
-</div>
-
-<!-- Install Guide Modal (for iOS / manual) -->
-<div id="installGuide" style="position:fixed;inset:0;background:rgba(74,51,64,0.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:260;padding:20px;" onclick="if(event.target===this)hideInstallGuide()">
-  <div style="background:white;border-radius:18px;padding:28px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-    <h3 style="font-size:18px;color:var(--accent);margin-bottom:16px;">📱 如何添加到手机桌面</h3>
-    
-    <div style="margin-bottom:20px;">
-      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">🍎 iPhone / iPad：</p>
-      <div style="font-size:14px;color:var(--text);line-height:1.8;">
-        1. 点击浏览器底部的 <b style="color:var(--accent);">分享按钮</b>（↑ 或 📤）<br>
-        2. 向下滑动，选择 <b style="color:var(--accent);">「添加到主屏幕」</b><br>
-        3. 点击 <b style="color:var(--accent);">「添加」</b> 即可完成
-      </div>
-    </div>
-
-    <div style="margin-bottom:20px;">
-      <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;">🤖 Android：</p>
-      <div style="font-size:14px;color:var(--text);line-height:1.8;">
-        1. 点击浏览器右上角的 <b style="color:var(--accent);">菜单按钮</b>（⋮）<br>
-        2. 选择 <b style="color:var(--accent);">「添加到主屏幕」</b> 或 <b style="color:var(--accent);">「安装应用」</b><br>
-        3. 点击 <b style="color:var(--accent);">「安装」</b> 即可完成
-      </div>
-    </div>
-
-    <p style="font-size:13px;color:var(--text-light);margin-bottom:16px;">💡 添加后，Ayan工作台会像原生App一样在桌面运行，无需再打开浏览器。</p>
-
-    <div style="text-align:right;">
-      <button class="btn btn-outline" onclick="hideInstallGuide()">知道了</button>
-    </div>
-  </div>
-</div>
-
-<style>
-#installHint.show { transform: translateX(-50%) translateY(0); }
-#installGuide.show { display: flex !important; animation: fadeIn 0.2s; }
-</style>
 
 </body>
 </html>
