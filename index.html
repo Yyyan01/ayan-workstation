@@ -8,10 +8,10 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Ayan工作台">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#c97a9c">
+<meta name="theme-color" content="#fce8f1">
 <meta name="application-name" content="Ayan工作台">
 <meta name="description" content="美甲工作室管理面板 - 预约、会员、待办">
 <style>
@@ -77,16 +77,17 @@ body {
 /* ===== Page Title Banner ===== */
 .page-title {
   padding: 16px 18px;
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
-  color: white; display: flex; align-items: center; justify-content: space-between;
+  background: #fce8f1;
+  color: var(--accent); display: flex; align-items: center; justify-content: space-between;
   position: sticky; top: 0; z-index: 50; min-height: 54px;
+  border-bottom: 2px solid #f0dde4;
 }
 .page-title .title-left { display: flex; align-items: center; gap: 10px; }
 .page-title .title-icon { font-size: 24px; }
 .page-title .title-text { font-size: 17px; font-weight: 600; }
-.page-title .title-sub { font-size: 11px; opacity: 0.7; margin-top: 1px; }
+.page-title .title-sub { font-size: 11px; color: var(--text-light); margin-top: 1px; }
 
-.main-body { padding: 16px 16px 80px; flex: 1; }
+.main-body { padding: 16px 16px 80px; flex: 1; min-height: calc(100vh - 54px - var(--bottombar-h)); overflow-y: auto; }
 .page { display: none; }
 .page.active { display: block; animation: fadeIn 0.25s; }
 @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
@@ -234,6 +235,7 @@ body {
   .page-title { padding: 14px 16px; min-height: 50px; }
   .page-title .title-text { font-size: 16px; }
   .page-title .title-icon { font-size: 22px; }
+  .main-body { min-height: calc(100vh - 50px - var(--bottombar-h)); }
   .calendar-wrapper { padding: 12px; }
   .cal-day { padding: 2px 3px; }
   .cal-day .day-num { font-size: 11px; }
