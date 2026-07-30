@@ -1,0 +1,28 @@
+{
+  "name": "Ayan 工作台",
+  "short_name": "Ayan",
+  "description": "美甲工作室管理面板 - 预约、会员、待办",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf6f9",
+  "theme_color": "#c97a9c",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "lifestyle"],
+  "prefer_related_applications": false
+}
